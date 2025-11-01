@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practico 5</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="card-container">
+        <div class="card">
+            <h2>Ejercicio 05: ¿Dentro del primer o segundo rango?</h2>
+
+            <div class="instructions">
+                <h3>Instrucciones</h3>
+                <p>Tenemos dos rangos válidos: 100 a 300 y 500 a 800. </p>
+                <p>Vamos a comprobar en cuál de ellos se encuentra nuestra variable.</p>
+                <p>Si no está en ninguno, también lo sabemos. ¡Es como un juego de adivinanzas con números!</p>
+            </div>
+
+            <div class="question-box">
+                <label for="user-input">Introduce el valor numérico:</label>
+                <input type="number" id="user-input" placeholder="Escribe aquí el número">
+            </div>
+
+            <div class="result-box" id="resultBox">
+                <p id="mensaje"></p>
+            </div>
+
+            <button id="verificarBtn">¡Verificar Rangos!</button>
+        </div>
+    </div>
+    
+    <script> 
+const mensajeElemento = document.getElementById("mensaje");
+const verificarBtn = document.getElementById("verificarBtn");
+const resultBox = document.getElementById("resultBox");
+
+const userInput = document.getElementById("user-input");
+
+function verificarRango() {
+    resultBox.classList.remove('success', 'error');
+    mensajeElemento.textContent = "";
+
+let numero = parseInt(userInput.value);
+
+    if (isNaN(numero)) {
+        mensajeElemento.textContent = "Por favor, introduce un número válido.";
+        resultBox.classList.add('error');
+    }
+    else if (numero >= 100 && numero <= 300){
+        mensajeElemento.textContent = `¡Válido! El valor ${numero} está dentro del rango 100-300.`;
+        resultBox.classList.add('success'); 
+    } 
+    else if (numero >= 500 && numero <= 800) {
+        mensajeElemento.textContent = `¡Válido! El valor ${numero} está dentro del rango 500-800.`;
+        resultBox.classList.add('success');
+    }
+    
+    else {
+        mensajeElemento.textContent = `Lo siento, el valor ${numero} está FUERA de los rango permitidos (100-300 o 500-800)`;
+        resultBox.classList.add('error');
+    }
+}
+
+verificarBtn.addEventListener("click", verificarRango);
+</script>
+    
+</body>
+</html>
